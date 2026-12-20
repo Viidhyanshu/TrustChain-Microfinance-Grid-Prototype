@@ -9,9 +9,9 @@
 > Blockchain-powered ecosystem for transparent and inclusive rural microfinance in India
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![HTML](https://img.shields.io/badge/HTML-23.9%25-orange)](https://github.com/Viidhyanshu/TrustChain-Microfinance-Grid-Prototype)
-[![JavaScript](https://img.shields.io/badge/JavaScript-60.3%25-yellow)](https://github.com/Viidhyanshu/TrustChain-Microfinance-Grid-Prototype)
-[![CSS](https://img.shields.io/badge/CSS-15.8%25-blue)](https://github.com/Viidhyanshu/TrustChain-Microfinance-Grid-Prototype)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
 
 ## 📖 Overview
 
@@ -74,12 +74,12 @@ Four distinct user roles with different permissions:
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: Pure HTML5, CSS3 (weave.css), Vanilla JavaScript (wisdom.js)
-- **Charts**: Chart.js 4.4.0 for data visualization
+- **Frontend**: React 19 + Vite 6 (modular JSX components)
+- **Charts**: Chart.js 4.4.0 (bundled via npm)
 - **Icons**: Font Awesome 6.5.0
 - **Storage**: Browser LocalStorage for persistence
-- **Styling**: Custom CSS with glassmorphism effects
-- **Blockchain**: Custom JavaScript implementation
+- **Styling**: Custom CSS (`src/styles.css`) with glassmorphism effects
+- **Blockchain Simulation**: Custom JavaScript utility (`src/utils/ledger.js`)
   - Multi-layer ledger system
   - Block production with hashing
   - Transaction queue management
@@ -102,10 +102,10 @@ Four distinct user roles with different permissions:
 ## 🚀 Getting Started
 
 ### Prerequisites
+- Node.js 18+ and npm
 - Modern web browser (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
-- JavaScript enabled
 - LocalStorage enabled (for data persistence)
-- Internet connection (for CDN assets: Chart.js, Font Awesome)
+- Internet connection (for Font Awesome CDN icons)
 
 ### Installation
 
@@ -115,22 +115,22 @@ git clone https://github.com/Viidhyanshu/TrustChain-Microfinance-Grid-Prototype.
 cd TrustChain-Microfinance-Grid-Prototype
 ```
 
-2. **Open the application**
+2. **Install dependencies**
 ```bash
-# Method 1: Direct file open
-# Double-click index.html in file explorer
-
-# Method 2: Local server (recommended)
-python -m http.server 8000
-# or
-python3 -m http.server 8000
-# or
-npx serve
-
-# Then open: http://localhost:8000
+npm install
 ```
 
-3. **No build process required!** Pure vanilla JavaScript, runs directly in browser.
+3. **Run the development server**
+```bash
+npm run dev
+```
+Open the local URL shown in the terminal (usually `http://localhost:5173`).
+
+4. **Build for production**
+```bash
+npm run build
+npm run preview
+```
 
 ## 🎮 Complete Usage Guide
 
@@ -186,7 +186,7 @@ npx serve
 **Block Explorer**
 - Shows last 10 blocks on active layer
 - Block index, timestamp, tx count, hash preview
-- Real-time updates every 1.5 seconds
+- Updates immediately via React state
 
 **Analytics Dashboard**
 - Total Loans: Count of all loan transactions
@@ -288,25 +288,28 @@ Example:
 - 4/4 loans repaid: 40 + 50 + random(0-10) = 90-99
 ```
 
-### Auto-Refresh System
-```javascript
-setInterval(() => {
-  renderLedger();
-  renderFeed();
-  renderCharts();
-  renderContractView();
-  updatePendingCount();
-}, 1500); // Updates every 1.5 seconds
-```
+### Reactive State Updates
+All ledger, feed, chart, and smart-contract views are driven by React state in `src/App.jsx` and synced directly to `localStorage`, so changes appear immediately without polling intervals.
 
 ## 📋 File Structure
 
 ```
 TrustChain-Microfinance-Grid-Prototype/
-├── index.html          # Main application interface (23.9%)
-├── wisdom.js           # Core blockchain logic (60.3%)
-├── weave.css          # Custom styling and theme (15.8%)
-└── README.md          # Documentation
+├── index.html                  # Vite HTML entry point
+├── package.json                # Dependencies and npm scripts
+├── vite.config.js              # Vite + React configuration
+├── src/
+│   ├── main.jsx                # React root mount
+│   ├── App.jsx                 # App state and action handlers
+│   ├── styles.css              # Dark glassmorphism theme & layout
+│   ├── utils/
+│   │   └── ledger.js           # Storage, hashing, mining, trust score & NLP helpers
+│   └── components/
+│       ├── Header.jsx          # Layer/role selectors, Sync Pending & Reset
+│       ├── Sidebar.jsx         # Onboarding, auth sims, loan request & queue count
+│       ├── LedgerPanel.jsx     # Block explorer & smart-contract loan cards
+│       └── AnalyticsPanel.jsx  # Stats, Chart.js graph, unified feed & NLP tools
+└── README.md                   # Documentation
 ```
 
 
@@ -412,10 +415,11 @@ Contributions from developers, blockchain enthusiasts, and social impact advocat
 - No network distribution
 - Single-user only (no peer-to-peer)
 
-### Performance
-- Auto-refresh every 1.5s may impact performance with many transactions
-- Chart.js re-renders on every update
+### Performance & Prototype Notes
+- Chart.js re-renders when transaction counts change
 - No pagination on feed (limited to 100 items)
+- Role selector is currently visual (action buttons are not yet restricted per role)
+- Contract actions (`APPROVE`, `DISBURSE`, `REPAY`, `CLOSE`) append new transactions rather than mutating the original loan card's displayed status
 
 ## ⚠️ Troubleshooting
 
@@ -426,27 +430,20 @@ Contributions from developers, blockchain enthusiasts, and social impact advocat
 - Try different browser
 
 **Chart not rendering?**
-- Verify Chart.js CDN is accessible (check Network tab)
+- Ensure `npm install` completed cleanly so `chart.js` is installed
 - Check browser console for errors
-- Ensure internet connection for CDN
 - Try hard refresh: `Ctrl+Shift+R` (Win) or `Cmd+Shift+R` (Mac)
 
 **UI elements missing or misaligned?**
-- Check browser console for JavaScript errors
-- Verify all files (index.html, wisdom.js, weave.css) are present
+- Check browser console for JavaScript/React errors
+- Verify `src/styles.css` is imported in `src/main.jsx`
 - Check Font Awesome CDN is loading
-- Try clearing browser cache
+- Try restarting the dev server (`npm run dev`)
 
 **Buttons not working?**
 - Open browser console (F12) to see errors
 - Ensure JavaScript is enabled
-- Check if element IDs match in HTML and JS
 - Try clicking "Reset" and starting fresh
-
-**"Cannot read property of null" errors?**
-- Some DOM elements may be missing
-- Check browser console for specific element ID
-- Verify HTML structure hasn't been modified
 
 **Pending transactions not showing?**
 - Click "Mine Block" to commit transactions
